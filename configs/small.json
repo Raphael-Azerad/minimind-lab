@@ -1,0 +1,26 @@
+{
+  "d_model": 64,
+  "n_head": 4,
+  "n_layer": 2,
+  "block_size": 64,
+  "mlp_mult": 4,
+  "batch_size": 32,
+  "steps": 2400,
+  "lr": 0.003,
+  "min_lr": 0.0003,
+  "warmup": 100,
+  "weight_decay": 0.05,
+  "grad_clip": 1.0,
+  "eval_interval": 50,
+  "eval_batches": 8,
+  "max_seconds": 170,
+  "seed": 1337,
+  "ckpt_steps": [
+    50,
+    150,
+    300,
+    600,
+    1200,
+    2000
+  ]
+}

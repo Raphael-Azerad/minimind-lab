@@ -1,0 +1,79 @@
+A bicycle stays upright mostly because of steering. When it starts to lean, the rider, or the shape of the front fork, turns the wheel slightly toward the lean. That moves the wheels back under the center of mass, and the bike rights itself. Standing still, there is nothing to steer with, so it falls.
+
+Bread rises because yeast eats sugar and releases gas. The gas is trapped in a stretchy web of gluten, which forms when flour and water are kneaded. Warmth speeds the yeast up, and cold slows it down, which is why dough left in the fridge overnight rises slowly and tastes deeper.
+
+The sky is blue because air scatters short wavelengths of light more than long ones. Blue light is bounced around the whole sky, so it seems to come from every direction. At sunset the light travels through much more air, most of the blue is scattered away, and what reaches you is red and orange.
+
+A map is a model, and every model leaves things out. A subway map ignores distance and keeps only the order of stations. A road map keeps distance but ignores the height of hills. The right map depends on the question you are asking.
+
+Ice floats because water expands when it freezes. The molecules lock into an open pattern that takes more space than the liquid. That is why lakes freeze from the top down, and why fish can survive the winter in the water underneath.
+
+A thermostat does not make a room warm faster when you turn it up higher. It only switches the heater on or off. The heater runs at the same rate either way; setting it higher just means it stays on longer before it stops.
+
+Compound interest means you earn interest on the interest. The growth is slow at first and fast later. If an amount grows by seven percent a year, it doubles in about ten years, and doubles again in the next ten, which is why the early years matter most.
+
+A good experiment changes one thing at a time. If you change the soil and the water and the light all at once, and the plant grows taller, you will not know which change mattered. Patience in the setup saves confusion in the result.
+
+Sound is a wave of pressure moving through the air. When you speak, your vocal cords push the air in quick pulses, and those pulses travel outward at about three hundred and forty meters per second. Thunder arrives after lightning because light is far faster than sound.
+
+Rust is iron slowly combining with oxygen, helped by water. Salt speeds it up, which is why cars rust faster near the sea or where roads are salted in winter. Paint and oil work by keeping the water and the air away from the metal.
+
+The reason you see your breath on a cold day is that your breath is warm and wet. When it meets cold air, the water vapor cools quickly and condenses into tiny droplets, the same way a cloud forms, only much smaller and much closer.
+
+A lever lets you trade distance for force. Push down far on the long end and the short end moves a little, but with much more force. A crowbar, a seesaw, and a pair of scissors all use the same idea.
+
+Seasons are caused by the tilt of the earth, not by its distance from the sun. In summer your half of the planet leans toward the sun, so the light arrives more directly and the days are longer. Six months later it leans away.
+
+When you average many noisy measurements, the noise tends to cancel. That is why scientists repeat experiments. One reading can be off by a lot; the average of a hundred readings is usually much closer to the truth.
+
+A seed carries a small store of food, enough to grow a first root and the first two leaves. After that the young plant must make its own food from light, water, and air. That is why seedlings planted too deep often fail: the store runs out before they reach the light.
+
+A language model predicts the next piece of text from the text so far. It does not look anything up. Everything it knows was squeezed into its weights during training, by being corrected again and again whenever its guess about the next character was wrong.
+
+Loss is a number that measures how surprised a model is. If the model gives the correct next character a probability of one half, the loss for that step is the natural log of two, about 0.69. If it gives it one in a hundred, the loss is about 4.6.
+
+Training a model means changing its weights a tiny bit at a time to lower the loss. The gradient says which direction makes the loss go up, so we step in the opposite direction. Thousands of tiny steps add up to a model that has learned patterns.
+
+A held-out set is text the model never trains on. If the model does well on its training text but badly on the held-out text, it has memorized rather than learned. The gap between the two losses is a measure of how much it has merely remembered.
+
+Attention lets each position in a sequence look back at earlier positions and decide which ones matter. When predicting the letter after a space, the model might look at the start of the current word, or at a name that appeared a sentence ago.
+
+A compass needle is a small magnet that lines up with the earth's magnetic field. The magnetic north pole is not in the same place as the geographic one, and it moves a little every year. Good maps note the difference for each region.
+
+Tea goes cold faster in a wide cup than in a narrow one. More of its surface touches the air, and most of the heat leaves through the top as steam. A lid helps more than a thicker cup does.
+
+Clouds are made of tiny drops of water or ice, so small they fall very slowly and the slightest updraft holds them up. Rain begins when the drops bump into each other and merge, until they are heavy enough to fall faster than the air rises.
+
+A recipe is an algorithm with a forgiving cook. The steps are in order, the quantities are given, and yet a small change in the oven or the flour changes the result. Good cooks, like good programmers, test as they go.
+
+Echoes happen when sound bounces off a hard surface and returns. If the wall is far enough away, the return arrives after your voice has stopped, and you hear it as a separate copy. In a small room the reflections blend into the original and simply make it sound fuller.
+
+Muscles grow stronger because exercise causes small amounts of damage, and the body repairs the damage with a little extra. Rest is not a break from training; it is the part of training where the improvement happens.
+
+A pendulum swings with a period that depends on its length, not on how far it swings, as long as the swing is small. That steady rhythm is why pendulums were used for clocks for hundreds of years.
+
+Water boils at a lower temperature on a mountain because the air pressure is lower. At the top of a high peak, water boils at around seventy degrees, so pasta takes much longer to cook, even though the pot is bubbling hard.
+
+A shadow is sharp near the object and blurry farther away. The sun is not a point; it is a small disk, and each edge of the disk casts a slightly different shadow. The farther the shadow falls, the more those edges spread apart.
+
+Magnifying glasses bend light so that rays from a small object spread out as if they came from a larger one. The same lens can focus sunlight to a hot point, because it gathers the light from a wide circle and squeezes it into a small one.
+
+A spreadsheet is a grid of small programs. Each cell can hold a number or a rule for making a number from other cells. When you change one value, every rule that depends on it updates, which is why one typo can ripple through a whole budget.
+
+When milk is added to coffee, it spreads in curling patterns before it mixes evenly. Stirring speeds up what would happen anyway. Left alone, the mixing still happens, only slowly, as the molecules wander and collide.
+
+A river bends because small differences grow. Water flows faster on the outside of a curve and carves the bank away, while slower water on the inside drops sand. Over many years the bend grows wider, until the river cuts through and leaves a curved lake behind.
+
+The smell of rain comes partly from oils released by plants during dry weather and partly from a substance made by soil bacteria. When the first drops hit dry ground, they trap tiny bubbles of air that burst and carry the scent upward.
+
+A password is stronger when it is longer, more than when it has strange symbols. Each extra character multiplies the number of guesses needed. Four random common words together are harder to guess than a short string of odd marks.
+
+Probability is a way to be precise about not knowing. Saying there is a seventy percent chance of rain does not mean it will rain for seventy percent of the day. It means that on days like this one, it rained about seven times out of ten.
+
+Gradient descent is like walking downhill in fog. You cannot see the valley, but you can feel the slope under your feet. Take a step downhill, feel again, step again. If your steps are too big you may jump over the valley; too small, and you will be walking all night.
+
+Adam is a way of choosing step sizes. It keeps a running average of the slope and of the squared slope for each weight. Weights whose slope is large and noisy get smaller steps; weights whose slope is small but steady get larger ones.
+
+Overfitting is learning the noise along with the signal. A student who memorizes the answers to last year's exam may score perfectly on it and still fail this year's. The test that matters is always the one with new questions.
+
+A character-level model sees text one letter at a time. It must learn that letters make words, words make phrases, and spaces and full stops have rules. A small model learns spelling first, common words next, and grammar last, if at all.

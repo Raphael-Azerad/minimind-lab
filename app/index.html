@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMind Lab — a tiny Transformer you can inspect</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">∑</span><div><h1>MiniMind Lab</h1><p class="sub">A 112k-parameter character Transformer, trained on CPU with NumPy, inspected live in your browser.</p></div></div>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#hero">Watch it learn</a></li><li><a href="#training">Training</a></li><li><a href="#compare">Checkpoints</a></li><li><a href="#generate">Generate</a></li><li><a href="#attention">Attention</a></li>
+    <li><a href="#corpus">Corpus</a></li><li><a href="#tokenizer">Tokenizer</a></li><li><a href="#arch">Architecture</a></li><li><a href="#gd">Optimizers</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+  <div id="nodata" class="panel warn" hidden>No exported run found. Run <code>python3 -m minimind.train --config configs/small.json</code> then <code>python3 -m minimind.export</code>.</div>
+
+  <section id="hero" class="panel hero" aria-labelledby="h-hero">
+    <h2 id="h-hero"><span class="num">0</span>Watch it learn</h2>
+    <p class="lede">A replay of the real training run, one saved checkpoint at a time. Every frame below is computed from that checkpoint's actual weights.</p>
+    <div class="controls hero-controls">
+      <button id="h-play" class="primary" aria-pressed="false">&#9654; Play</button>
+      <label class="grow" for="h-slider">Checkpoint <output id="h-label" aria-live="polite"></output>
+        <input id="h-slider" type="range" min="0" max="0" value="0" step="1"></label>
+    </div>
+    <div class="hero-grid">
+      <figure class="hero-chart"><svg id="h-chart" role="img" aria-labelledby="h-chart-cap" viewBox="0 0 520 260"></svg>
+        <figcaption id="h-chart-cap" class="note">Train (blue) and held-out val (green) loss. The dot marks this checkpoint.</figcaption></figure>
+      <div>
+        <h3>Sample from this checkpoint <span id="h-src" class="tag"></span></h3>
+        <pre id="h-sample" class="sample" aria-live="polite"></pre>
+        <h3>Next-character probabilities after <code id="h-prompt"></code></h3>
+        <div id="h-probs" class="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="training" class="panel" aria-labelledby="h-train">
+    <h2 id="h-train"><span class="num">1</span>Training curves</h2>
+    <div class="stats" id="train-stats"></div>
+    <figure><svg id="loss-chart" role="img" aria-labelledby="loss-cap" viewBox="0 0 900 340"></svg>
+      <figcaption id="loss-cap">Real train and validation loss (cross-entropy, nats per character) logged during the NumPy run, against the bigram baseline and the uniform-guess line ln V.</figcaption></figure>
+    <p class="note">Run another experiment: <code>python3 -m minimind.train --config configs/small.json</code> then <code>python3 -m minimind.export</code>, and reload this page.</p>
+  </section>
+
+  <section id="compare" class="panel" aria-labelledby="h-cmp">
+    <h2 id="h-cmp"><span class="num">2</span>Checkpoint comparison</h2>
+    <p class="lede">Samples written by Python at the moment each checkpoint was saved (temperature 0.8, fixed seeds).</p>
+    <div id="cmp" class="grid4"></div>
+  </section>
+
+  <section id="generate" class="panel" aria-labelledby="h-gen">
+    <h2 id="h-gen"><span class="num">3</span>Generation</h2>
+    <div class="controls">
+      <label>Prompt <input id="g-prompt" value="The river "></label>
+      <label>Length <input id="g-len" type="number" min="1" max="400" value="120"></label>
+      <label>Temperature <input id="g-temp" type="number" min="0" max="5" step="0.1" value="0.8"></label>
+      <label>Top-k (0 = off) <input id="g-topk" type="number" min="0" max="100" value="0"></label>
+      <label>Seed <input id="g-seed" type="number" value="1"></label>
+      <label>Model <select id="g-ckpt"></select></label>
+      <button id="g-run" class="primary">Generate</button>
+      <button id="g-multi">Compare temperatures 0 · 0.5 · 1.0 · 1.5</button>
+    </div>
+    <p class="note">Temperature is clamped to [0, 5]; 0 means greedy (always the most likely character).</p>
+    <pre id="g-out" class="sample" aria-live="polite"></pre>
+    <div id="g-step-wrap" hidden>
+      <label for="g-step">Inspect step <output id="g-step-val"></output></label>
+      <input id="g-step" type="range" min="0" value="0">
+      <div id="g-probs" class="bars"></div>
+    </div>
+    <div id="g-multi-out" class="grid4"></div>
+  </section>
+
+  <section id="attention" class="panel" aria-labelledby="h-att">
+    <h2 id="h-att"><span class="num">4</span>Attention explorer</h2>
+    <div class="controls">
+      <label>Prompt <input id="a-prompt" value="The sky is blue because air"></label>
+      <label>Layer <select id="a-layer"></select></label>
+      <label>Head <select id="a-head"></select></label>
+      <label>Model <select id="a-ckpt"></select></label>
+      <label class="check"><input type="checkbox" id="a-unmask"> Show unmasked (illustrative)</label>
+    </div>
+    <div class="att-wrap"><div id="a-heat" class="heat" role="grid" aria-label="Attention heatmap"></div>
+      <div id="a-focus" class="detail" aria-live="polite"></div></div>
+    <p class="note" id="a-note"></p>
+    <p class="caveat"><strong>Attention is not explanation.</strong> These weights show where one head reads from, not why the model predicts what it does. Values are mixed by later MLPs and other heads, and a strong weight can carry little information.</p>
+  </section>
+
+  <section id="corpus" class="panel" aria-labelledby="h-corpus">
+    <h2 id="h-corpus"><span class="num">5</span>Corpus explorer</h2>
+    <div class="stats" id="corpus-stats"></div>
+    <div class="cols">
+      <div><h3>Most frequent tokens</h3><div id="top-tokens" class="bars"></div></div>
+      <div><h3>Example sequences</h3><div id="examples"></div></div>
+    </div>
+    <details open><summary>Source &amp; limitations</summary><p id="source"></p><p id="limits"></p></details>
+  </section>
+
+  <section id="tokenizer" class="panel" aria-labelledby="h-tok">
+    <h2 id="h-tok"><span class="num">6</span>Tokenizer playground</h2>
+    <p class="lede">Each character is one token. Characters never seen in the corpus map to id 0, <code>&lt;unk&gt;</code>.</p>
+    <label for="tok-in">Text to tokenize</label>
+    <textarea id="tok-in" rows="2">The bees ignored the lavender this year. Ünknown → chars!</textarea>
+    <div id="tok-out" class="tokens" aria-live="polite"></div>
+    <div id="tok-meta" class="meta"></div>
+  </section>
+
+  <section id="arch" class="panel" aria-labelledby="h-arch">
+    <h2 id="h-arch"><span class="num">7</span>Architecture explorer</h2>
+    <p class="lede">Click a stage. Shapes and the first few numbers of each tensor are computed live from the prompt <code id="arch-prompt"></code> using the final checkpoint.</p>
+    <div class="pipeline" id="pipeline" role="tablist" aria-label="Model stages"></div>
+    <div id="stage-detail" class="detail" role="tabpanel" aria-live="polite"></div>
+    <div id="param-table"></div>
+    <h3>Parameter calculator</h3>
+    <p class="note">Change the hyperparameters to see how the count scales (pure formula; it equals the real model's count at the trained settings).</p>
+    <div class="controls" id="pc">
+      <label>d_model <input id="pc-d" type="number" min="4" max="1024" step="4"></label>
+      <label>layers <input id="pc-l" type="number" min="1" max="48"></label>
+      <label>heads <input id="pc-h" type="number" min="1" max="32"></label>
+      <label>context <input id="pc-t" type="number" min="1" max="4096"></label>
+      <label>vocab <input id="pc-v" type="number" min="2" max="100000"></label>
+    </div>
+    <div id="pc-out" class="detail mono" aria-live="polite"></div>
+  </section>
+
+  <section id="gd" class="panel" aria-labelledby="h-gd">
+    <h2 id="h-gd"><span class="num">8</span>Gradient descent toy: SGD vs Adam</h2>
+    <p class="lede">Two parameters, one loss surface. Click the plot to choose a starting point; both optimizers then take real steps computed in your browser. MiniMind itself was trained with Adam (AdamW).</p>
+    <div class="controls">
+      <label>Surface <select id="gd-surf"></select></label>
+      <label>Learning rate <output id="gd-lr-val"></output><input id="gd-lr" type="range" min="-3" max="0" step="0.05" value="-1"></label>
+      <label>Steps <input id="gd-n" type="number" min="1" max="500" value="60"></label>
+      <button id="gd-replay">Replay</button>
+    </div>
+    <div class="gd-grid">
+      <svg id="gd-plot" role="img" aria-label="Loss contour plot; click to set the starting point" viewBox="0 0 400 400" tabindex="0"></svg>
+      <div><div id="gd-out" class="detail mono" aria-live="polite"></div>
+        <p class="note">Darker = lower loss (log scale). <b class="c-sgd">Blue</b>: SGD, <i>p &larr; p &minus; lr&middot;g</i>. <b class="c-adam">Orange</b>: Adam, which divides each step by a running RMS of that parameter's gradient, so steep and flat directions move at similar speeds. On the bowl, SGD diverges once lr &gt; 0.2 (2 / steepest curvature 10); Adam does not.</p></div>
+    </div>
+  </section>
+
+</main>
+<footer class="foot">MiniMind 0.2.0 · all numbers on this page come from <code>app/data/run.js</code>, exported from a real NumPy training run.</footer>
+<script src="data/run.js"></script>
+<script src="js/model.js"></script>
+<script src="js/gd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

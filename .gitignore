@@ -1,0 +1,8 @@
+# training runs and checkpoints (regenerate with python3 -m minimind.train)
+runs/
+*.npz
+__pycache__/
+*.pyc
+.DS_Store
+# keep the exported app data
+!app/data/run.js

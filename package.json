@@ -1,0 +1,9 @@
+{
+  "name": "minimind-lab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Browser lab for a tiny NumPy-trained character Transformer",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

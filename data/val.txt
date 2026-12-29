@@ -1,0 +1,45 @@
+A map is a model, and every model leaves things out. A subway map ignores distance and keeps only the order of stations. A road map keeps distance but ignores the height of hills. The right map depends on the question you are asking.
+
+A lever lets you trade distance for force. Push down far on the long end and the short end moves a little, but with much more force. A crowbar, a seesaw, and a pair of scissors all use the same idea.
+
+Attention lets each position in a sequence look back at earlier positions and decide which ones matter. When predicting the letter after a space, the model might look at the start of the current word, or at a name that appeared a sentence ago.
+
+Water boils at a lower temperature on a mountain because the air pressure is lower. At the top of a high peak, water boils at around seventy degrees, so pasta takes much longer to cook, even though the pot is bubbling hard.
+
+Probability is a way to be precise about not knowing. Saying there is a seventy percent chance of rain does not mean it will rain for seventy percent of the day. It means that on days like this one, it rained about seven times out of ten.
+
+The old oak by the gate dropped most of its leaves in a single night. Yesterday it was brown and full; today the branches are bare and the ground below is a deep, loose carpet. Wind alone did not do this. The cold came first, and the wind only finished the work.
+
+Ice on the puddles, thin enough to break with a fingertip. Under the ice the water had already pulled away, leaving a pocket of air. When you press, the ice bends a little before it cracks, and it makes a sound like a dry leaf.
+
+Counted rings on the stump of the fallen pine. Fifty-two, as far as I could tell, though the center was rotten and the last few were hard to read. Some rings are wide and some are thin. The thin ones, I think, are the dry years.
+
+Spiders built webs across the path overnight, at face height, every few meters. Walking early means collecting them all. By noon the path is clear, because someone else has walked it, or because the spiders have given up on this route.
+
+The water in the rain barrel has a thin film of pollen on it, yellow and fine as dust. When you touch it, it breaks into little islands that drift apart. Every surface outside is covered in the same yellow this week.
+
+The beach after the storm was covered in kelp, piled in long dark ridges along the high water line. Flies hovered over it in clouds. Under the kelp the sand was cold and wet and full of tiny jumping things.
+
+The neighbor lent me a ladder and a story about the time he fell off it. I returned the ladder in good condition. I am keeping the story.
+
+The cat has learned to open the cupboard where the treats are kept. I moved the treats higher. The cat learned to climb the shelves. I moved the treats into a jar with a lid. We are now in the third round of a contest I suspect I will lose.
+
+Wrote a letter by hand for the first time in years. My handwriting has become strange from disuse, larger and more uneven than I remember. It took twice as long as an email, and I thought about every sentence before I wrote it down.
+
+Spent the afternoon sharpening every knife in the house. The kitchen knife had become so dull that it crushed tomatoes instead of slicing them. Now it falls through them. I had forgotten that tools are supposed to feel easy.
+
+The rain came in sideways all afternoon. I watched it from the kitchen, drinking tea, while the gutters roared and the garden turned into a pond. By evening the sky cleared, and the puddles held a copy of the sunset.
+
+The village had one clock, on the tower of the school, and it was always four minutes slow. Everyone knew. When the town council finally fixed it, half the village missed the bus for a week.
+
+A woman in the city kept bees on the roof of her apartment block. The honey tasted different every month: lime trees in June, something sharp in August that nobody could name. She labeled the jars by month instead of by flower.
+
+The bus driver on the night route knew every regular passenger by their stop. When one of them did not get on for a week, he asked around. She had been ill. He drove past her building slowly each night after that, until she was back.
+
+A clockmaker built a clock that ran backward, just to see if anyone would notice. A surprising number of people did not. Those who did either laughed or became very upset, and he learned more about people than about clocks.
+
+The old bridge was replaced by a new one made of steel. For a year people still walked to the old spot, out of habit, and then turned and walked to the new bridge. Paths remember longer than people do.
+
+Rocks tell stories in layers. The bottom layer is old, the top layer is young, and a sudden change in color means that something in the world changed too.
+
+The comet passed above the camp at dawn, a soft white brush stroke across the sky, and the whole crew stood outside in their suits to watch it fade.
