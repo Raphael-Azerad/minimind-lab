@@ -4,6 +4,8 @@ Watch a tiny character Transformer learn, then explore its attention and next-to
 
 ![MiniMind Lab in action](screenshots/demo.gif)
 
+[**Try the live demo →**](https://raphael-azerad.github.io/minimind-lab/app/) · [MIT license](LICENSE)
+
 **Run locally** · [Download ZIP](https://github.com/Raphael-Azerad/minimind-lab/archive/refs/heads/main.zip), extract it and open `app/index.html` in a browser. No account or server required.
 
 **Try this** · Press **Play** under Watch it learn. Compare the same prompt at an early checkpoint and the final one, then inspect an attention head.
@@ -73,3 +75,7 @@ tests/         test_minimind.py, model.test.js, app.smoke.test.js
 - **`Train MiniMind.command` hasn't been run end to end on the 0.2.0 corpus.** It uses the same code path as the shipped run, which was trained directly.
 
 See ARCHITECTURE.md for how it works, and LEARNING.md for the math and exercises.
+
+## License
+
+The original code is available under the [MIT license](LICENSE). Third-party data and assets are excluded and remain subject to their own terms.
